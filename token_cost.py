@@ -3,6 +3,7 @@ from config import GROQ_API_KEY
 
 client = Groq(api_key=GROQ_API_KEY)
 
+#change the max_completion according to usage
 max_completion_tokens = 5000
 
 prompt = input("Hello! what can we do for you: ")
@@ -11,6 +12,7 @@ response = client.chat.completions.create(
     model="openai/gpt-oss-120b",
     messages=[{"role": "user", "content": prompt}],
     max_completion_tokens=max_completion_tokens,
+    #change temperature according randomness(0-2), 0=> less random, 2=> more random
     temperature = 0.5
 )
 
